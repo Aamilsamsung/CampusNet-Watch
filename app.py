@@ -5,7 +5,7 @@ from flask import Flask, abort, jsonify, request, send_file
 app = Flask(__name__)
 app.config['MAX_CONTENT_LENGTH'] = 8192
 BASE = Path(__file__).resolve().parent
-DB = os.environ.get('DB_PATH', str(BASE / 'campus.db'))
+DB = os.environ.get('DB_PATH', '/tmp/campusnet.db' if os.environ.get('VERCEL') else str(BASE / 'campus.db'))
 
 def connect():
     conn = sqlite3.connect(DB, timeout=20)
