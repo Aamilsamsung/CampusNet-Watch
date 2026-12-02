@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: campusnet-watch
+    runtime: python
+    plan: free
+    region: singapore
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.11
+      - key: AGENT_TOKEN
+        generateValue: true
+      - key: ADMIN_TOKEN
+        generateValue: true
