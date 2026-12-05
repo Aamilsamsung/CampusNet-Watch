@@ -1,21 +1,95 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CampusNet Watch | PES Electronic City</title><style>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CampusNet Watch · PES Electronic City</title>
+<style>
+
 :root{color-scheme:dark;--bg:#0c1012;--panel:#161b1e;--edge:#30363a;--muted:#9eabb1;--green:#5be695}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f2f5f5;font:15px system-ui,-apple-system,Segoe UI,sans-serif}aside{position:fixed;width:235px;height:100vh;padding:27px 20px;border-right:1px solid #2b3235;background:#0e1214;display:flex;flex-direction:column}aside strong{font-size:18px;letter-spacing:-.5px}aside p{margin:7px 0 30px}nav{display:grid;gap:5px}nav a{color:#b9c1c5;text-decoration:none;padding:13px 15px;border-radius:9px}nav a:hover,nav a:first-child{background:#242a2d;color:white}.aside-bottom{margin-top:auto;font-size:12px}main{margin-left:235px;padding:35px clamp(20px,3vw,46px);max-width:1660px}h1{font-size:clamp(30px,3.5vw,42px);letter-spacing:-1.6px;margin:10px 0 5px}h2{font-size:17px;letter-spacing:-.35px;margin:0 0 15px}small,.muted,p{color:var(--muted)}.eyebrow{font-size:12px;letter-spacing:2.8px}.green{color:var(--green)}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:35px}.top p{margin:0}.status-pill{background:#1b2522;color:var(--green);border:1px solid #385b49;border-radius:30px;padding:11px 16px;font-size:13px;white-space:nowrap}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px;margin-bottom:18px}.panel{border:1px solid var(--edge);border-radius:13px;background:linear-gradient(145deg,#1a2023,#13181a);padding:23px;min-width:0}.metric{font-size:clamp(23px,2.7vw,32px);font-weight:700;letter-spacing:-.7px;margin-top:13px}.split{display:grid;grid-template-columns:1.7fr 1fr;gap:18px;margin-bottom:18px}.split.half{grid-template-columns:1fr 1fr}canvas{width:100%;height:235px;display:block}.hint{font-size:12px;margin:12px 0 0}.coverage{font-size:36px;font-weight:700;margin:25px 0 8px}.bar{height:10px;border-radius:12px;background:#30393a;margin-top:23px;overflow:hidden}.bar div{height:100%;background:var(--green);width:0%}table{width:100%;text-align:left;border-collapse:collapse}th,td{padding:11px;border-bottom:1px solid var(--edge);font-size:13px}th{color:#a6b3b7;font-weight:500}.button{border:none;border-radius:9px;background:var(--green);color:#082215;font-weight:700;padding:12px 17px;cursor:pointer}.button:hover{filter:brightness(1.08)}textarea{width:100%;resize:vertical;min-height:118px;border:1px solid #374145;border-radius:10px;background:#101517;padding:12px;color:#f4f7f7;margin:8px 0 12px;font:inherit}footer{color:#7c8b91;font-size:12px;padding:15px 0} @media(max-width:1050px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.split{grid-template-columns:1fr}}@media(max-width:650px){aside{position:static;width:100%;height:auto;padding:17px;border-right:0;border-bottom:1px solid #2b3235}nav,.aside-bottom{display:none}main{margin:0;padding:20px 14px}.top{align-items:start;flex-direction:column;margin-bottom:22px}.panel{padding:17px}.grid{gap:10px}.metric{font-size:23px}.split.half{grid-template-columns:1fr}} 
-</style></head><body>
-<aside><div><strong>◉ CampusNet <span class="green">Watch</span></strong><p>PES Electronic City</p><nav><a href="#overview">▣ &nbsp; Dashboard</a><a href="#performance">⌁ &nbsp; Live Monitor</a><a href="#history">◷ &nbsp; Outage History</a><a href="#complaints">▤ &nbsp; Complaints</a><a href="#reports">▥ &nbsp; Reports</a></nav></div><div class="aside-bottom"><span class="green">●</span> Independent monitoring project<br><br>Version 0.1</div></aside>
-<main id="overview"><div class="top"><div><div class="eyebrow muted">NETWORK MONITORING PLATFORM</div><h1>CampusNet <span class="green">Watch</span></h1><p>Network reliability monitoring and student-reported Wi-Fi issues.</p></div><div class="status-pill">◉ &nbsp; Hostel Wi-Fi</div></div>
-<div class="grid" id="metrics"><section class="panel">Connecting to monitoring data…</section></div>
-<div class="split"><section class="panel" id="performance"><h2>Network Performance <small>(Last 24 Hours)</small></h2><canvas id="chart" width="850" height="270" role="img" aria-label="Latency graph for the last 24 hours"></canvas><p class="hint">Latency in milliseconds. Missing samples are not treated as outages.</p></section><section class="panel"><h2>Monitoring Coverage <small>(Last 24 Hours)</small></h2><div class="coverage" id="coverage">—</div><p>Samples recorded out of 1,440 possible one-minute checks.</p><div class="bar"><div id="coverage-bar"></div></div><p class="hint">Monitoring requires a laptop or device connected to the hostel network.</p></section></div>
-<div class="split half"><section class="panel" id="history"><h2>Recent Failed Checks</h2><table><thead><tr><th>Time</th><th>Result</th></tr></thead><tbody id="rows"><tr><td colspan="2">No samples yet</td></tr></tbody></table></section><section class="panel" id="complaints"><h2>Submit a Complaint</h2><p>Describe a Wi-Fi connectivity issue. Avoid entering personal information.</p><form id="complaint-form"><textarea id="complaint-text" maxlength="1000" minlength="10" placeholder="Describe the issue and approximate time…" required></textarea><button class="button" type="submit">Submit Complaint →</button></form><p class="hint" role="status" id="message"></p></section></div>
-<section class="panel" id="reports"><h2>Network Reports</h2><p>Automated email delivery is disabled. Administrators can retrieve recorded measurements using the authenticated CSV endpoint.</p><p class="hint">report sender: reports@campusnetwatch.in (not verified or enabled)</p></section>
-<footer>CampusNet Watch is an independent student project and is not an official PES University service. No simulated data is displayed.</footer></main>
-<script>
-const metricRoot=document.querySelector('#metrics'),coverageEl=document.querySelector('#coverage'),coverageBar=document.querySelector('#coverage-bar'),rowsEl=document.querySelector('#rows'),chart=document.querySelector('#chart');
-function card(label,value,note){let section=document.createElement('section');section.className='panel';let l=document.createElement('small');l.textContent=label;let v=document.createElement('div');v.className='metric';v.textContent=String(value);let p=document.createElement('p');p.className='hint';p.textContent=note;section.append(l,v,p);return section}
-function paint(samples){let recent=samples.filter(s=>s.ok),last=samples.at(-1);let fresh=!!last&&Date.now()/1000-last.ts<180;let up=samples.length?((recent.length/samples.length)*100).toFixed(1)+'%':'—';let latency=recent.length?Math.round(recent.reduce((a,x)=>a+x.ms,0)/recent.length)+' ms':'—';metricRoot.replaceChildren(card('Network Status',fresh?(last.ok?'Online':'Check failed'):'No recent data',fresh?'Last sample received':'Monitoring agent not connected'),card('Observed Uptime',up,'Share of recorded checks that succeeded'),card('Avg. HTTPS Response',latency,'Measured from the monitoring agent'),card('Failed Checks',samples.length-recent.length,'Recorded unsuccessful probes'));coverageEl.textContent=samples.length+' / 1,440';coverageBar.style.width=Math.min(100,samples.length/1440*100)+'%';let failures=samples.filter(s=>!s.ok).slice(-7).reverse();rowsEl.replaceChildren();if(!failures.length){let tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=2;td.textContent=samples.length?'No failed checks in received samples':'Waiting for monitoring data';tr.append(td);rowsEl.append(tr)}for(let x of failures){let tr=document.createElement('tr'),a=document.createElement('td'),b=document.createElement('td');a.textContent=new Date(x.ts*1000).toLocaleString();b.textContent='Failed';b.style.color='#ff8d8d';tr.append(a,b);rowsEl.append(tr)}
-let ctx=chart.getContext('2d'),w=chart.width,h=chart.height;ctx.clearRect(0,0,w,h);ctx.strokeStyle='#303b3d';ctx.lineWidth=1;for(let y=20;y<h-10;y+=50){ctx.beginPath();ctx.moveTo(30,y);ctx.lineTo(w-10,y);ctx.stroke()}let good=samples.filter(x=>x.ok);ctx.strokeStyle='#5be695';ctx.lineWidth=2;ctx.beginPath();let prev=null,max=Math.max(100,...good.map(x=>x.ms));for(const s of samples){let x=30+(w-45)*(1-(Date.now()/1000-s.ts)/86400),y=h-15-(h-45)*s.ms/max;if(s.ok){if(prev&&s.ts-prev.ts<130)ctx.lineTo(x,y);else ctx.moveTo(x,y);prev=s}else prev=null}ctx.stroke();if(!samples.length){ctx.fillStyle='#a5b3b5';ctx.fillText('Waiting for network monitoring agent',w/2-120,h/2)}}
-async function refresh(){try{let r=await fetch('/api/status');if(!r.ok)throw Error('API unavailable');let payload=await r.json();paint(payload.samples||[])}catch(e){metricRoot.replaceChildren(card('Data unavailable','Offline','Could not load monitoring API'))}}
-document.querySelector('#complaint-form').addEventListener('submit',async e=>{e.preventDefault();let msg=document.querySelector('#message');try{let r=await fetch('/api/complaint',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:document.querySelector('#complaint-text').value})});msg.textContent=r.ok?'Complaint recorded for review.':r.status===429?'Submission limit reached; try again later.':'Unable to submit complaint.';if(r.ok)e.target.reset()}catch(err){msg.textContent='Network error: could not submit.'}});
-refresh();setInterval(refresh,60000)
-</script></body></html>
+
+:root{--bg:#101513;--panel:#19201d;--edge:#33423a;--muted:#b0beb6;--green:#a9efb2}
+aside{background:#151b18}aside strong{display:block}nav a{padding:10px 12px}main{padding-top:44px}
+.panel{background:var(--panel);border-radius:10px}a{color:var(--green)}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.metric{margin-top:7px}
+.top{margin-bottom:24px}.status-pill{color:#d6e5db}.status-pill[data-state="failed"]{color:#ffafad;border-color:#875653}.status-pill[data-state="online"]{color:var(--green)}
+label{display:block;font-weight:600;margin:12px 0 6px}input{max-width:100%;width:320px;background:#101513;color:white;font:inherit;padding:11px;border:1px solid var(--edge);border-radius:6px}
+button:disabled{opacity:.55;cursor:wait}.secondary{background:#283930;color:#edf8ef;border:1px solid #4b6554}.actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+progress{display:block;width:100%;height:12px;accent-color:var(--green);margin:20px 0}.issue{display:grid;grid-template-columns:1fr auto;gap:10px;padding:14px 0;border-top:1px solid var(--edge)}.issue p{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0}.issue button{align-self:center}
+#reports{margin-bottom:14px}.plots{display:grid;gap:12px}.plots p{margin:0}canvas{height:auto;aspect-ratio:4/1}.hint{line-height:1.45;min-height:1em}
+:focus-visible{outline:2px solid var(--green);outline-offset:3px}[hidden]{display:none!important}
+@media(max-width:1050px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.split.half{grid-template-columns:1fr}}
+@media(max-width:650px){nav{display:flex;flex-wrap:wrap;gap:4px}nav a{font-size:13px;padding:6px 8px}aside p{margin:4px 0 10px}.issue{grid-template-columns:1fr}.issue button{justify-self:start}canvas{aspect-ratio:3/1}}
+</style>
+<script defer src="/assets/dashboard.js"></script>
+</head>
+<body>
+<aside>
+  <div><strong>CampusNet <span class="green">Watch</span></strong><p>PES Electronic City</p></div>
+  <nav aria-label="Dashboard sections">
+    <a href="#overview">Overview</a><a href="#performance">Performance</a><a href="#history">Failed checks</a>
+    <a href="#complaints">Report an issue</a><a href="#reports">Administration</a>
+  </nav>
+  <p class="aside-bottom">Independent student project</p>
+</aside>
+<main id="overview">
+  <header class="top">
+    <div><h1>Campus Wi-Fi</h1><p>Connection quality and issue reporting for PES Electronic City.</p></div>
+    <div class="status-pill" id="network-status" role="status">Loading monitoring data</div>
+  </header>
+  <div class="grid" id="metrics" aria-label="Network metrics"></div>
+  <div class="split">
+    <section class="panel" id="performance">
+      <h2>Connection performance <small>· 24 hours</small></h2>
+      <div class="plots">
+        <p id="latency-label">HTTPS response time (ms)</p><canvas width="900" height="225" id="latency" role="img" aria-labelledby="latency-label"></canvas>
+        <p id="speed-label">Download throughput (Mbps)</p><canvas width="900" height="225" id="speed" role="img" aria-labelledby="speed-label"></canvas>
+      </div>
+    </section>
+    <section class="panel">
+      <h2>Monitoring coverage</h2>
+      <div class="coverage" id="coverage">—</div>
+      <progress id="coverage-bar" aria-label="Last 24 hours of monitoring coverage" value="0" max="1440"></progress>
+      <p>Checks received out of 1,440 expected in 24 hours. Gaps indicate missing measurements.</p>
+      <p class="hint" id="last-check"></p>
+    </section>
+  </div>
+  <div class="split half">
+    <section class="panel" id="history"><h2>Recent failed checks</h2>
+      <table><thead><tr><th scope="col">Time</th><th scope="col">Result</th></tr></thead>
+        <tbody id="rows"><tr><td colspan="2">Waiting for monitoring data</td></tr></tbody></table>
+    </section>
+    <section class="panel" id="complaints"><h2>Report a Wi-Fi issue</h2>
+      <form id="complaint-form">
+        <label for="complaint-text">What happened?</label>
+        <textarea id="complaint-text" maxlength="1000" minlength="10" placeholder="Include the location, approximate time and what stopped working." required></textarea>
+        <p class="hint">Reports are visible to administrators. Leave out personal details.</p>
+        <button class="button" type="submit">Submit report</button>
+      </form>
+      <p class="hint" role="status" id="message"></p>
+    </section>
+  </div>
+  <section class="panel" id="reports">
+    <h2>Administration</h2>
+    <form id="admin-form">
+      <label for="admin-token">Admin access token</label>
+      <input id="admin-token" type="password" autocomplete="off" required>
+      <button class="button secondary" type="submit">Sign in</button>
+    </form>
+    <div id="admin" hidden>
+      <div class="actions">
+        <button class="button secondary" id="csv">Download network CSV</button>
+        <button class="button secondary" id="digest" hidden>Send daily digest</button>
+        <button class="button secondary" id="logout">Sign out</button>
+      </div>
+      <p id="email-state" class="hint"></p>
+      <h3>Submitted issues</h3>
+      <div id="issues"></div>
+      <button class="button secondary" id="more" hidden>Load older issues</button>
+    </div>
+    <p class="hint" role="status" id="admin-message"></p>
+  </section>
+  <footer>CampusNet Watch is an independent student project.</footer>
+</main>
+</body>
+</html>
